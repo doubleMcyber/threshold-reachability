@@ -1,6 +1,8 @@
 # Wire lower bounds for directed reachability in threshold circuits at every fixed depth
 
 [Preliminary report, version 0.3.0](report/report.pdf) · [LaTeX source](report/report.tex) · [Fixed-depth proof](proofs/fixed-depth/PROOF.md) · [Depth-three proof](proofs/PROOF.md)
+Archived on Zenodo as version 0.3.0: [doi:10.5281/zenodo.25697285](https://doi.org/10.5281/zenodo.25697285).
+
 
 Let $N=n^2$ be the number of ordered adjacency bits, including loops. A nonuniform threshold circuit of depth at most $d$ must decide whether vertex $1$ reaches vertex $n$ on every directed graph. A gate accepts a real affine score of zero or more. Fan-in and sharing are unrestricted. The wire count $W$ charges each incoming occurrence, including repeated uses, raw input reads and skips.
 

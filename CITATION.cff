@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preliminary technical report when using these proofs or their finite checks."
 type: software
 version: "0.3.0"
+doi: "10.5281/zenodo.25697285"
 license:
   - CC-BY-4.0
   - Apache-2.0
@@ -18,6 +19,7 @@ keywords:
   - circuit lower bounds
 preferred-citation:
   type: report
+  doi: "10.5281/zenodo.25697285"
   title: "Wire lower bounds for directed reachability in threshold circuits at every fixed depth"
   authors:
     - family-names: "Moenius"
