@@ -1,6 +1,7 @@
 # Wire lower bounds for directed reachability in threshold circuits at every fixed depth
 
 [Preliminary report, version 0.3.0](report/report.pdf) · [LaTeX source](report/report.tex) · [Fixed-depth proof](proofs/fixed-depth/PROOF.md) · [Depth-three proof](proofs/PROOF.md)
+
 Archived on Zenodo as version 0.3.0: [doi:10.5281/zenodo.25697285](https://doi.org/10.5281/zenodo.25697285).
 
 
