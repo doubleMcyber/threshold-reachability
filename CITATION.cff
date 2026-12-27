@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the preliminary technical report when using this proof or its finite checks."
+message: "Please cite the preliminary technical report when using these proofs or their finite checks."
 type: software
-version: "0.1.2"
+version: "0.3.0"
 license:
   - CC-BY-4.0
   - Apache-2.0
-title: "Companion files for A wire lower bound for directed reachability in depth-three threshold circuits"
+title: "Companion files for Wire lower bounds for directed reachability in threshold circuits at every fixed depth"
 authors:
   - family-names: "Moenius"
     given-names: "Marlon"
@@ -18,9 +18,9 @@ keywords:
   - circuit lower bounds
 preferred-citation:
   type: report
-  title: "A wire lower bound for directed reachability in depth-three threshold circuits"
+  title: "Wire lower bounds for directed reachability in threshold circuits at every fixed depth"
   authors:
     - family-names: "Moenius"
       given-names: "Marlon"
       affiliation: "Stanford University"
-  notes: "Preliminary technical report, version 0.1.2. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."
+  notes: "Preliminary technical report, version 0.3.0. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."

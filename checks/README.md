@@ -1,9 +1,19 @@
-# Finite checks for the depth-three argument
+# Finite checks for directed reachability
 
-From the repository root run
+Run both suites from the repository root with a POSIX shell and Python 3.9 or newer.
 
 ```sh
 sh checks/run_all.sh
+```
+
+The runner calls [the original depth-three runner](run_depth3.sh) followed by [the fixed-depth runner](fixed-depth/run_all.sh). They compare the complete output of each suite with its own expected transcript. The [fixed-depth notes](fixed-depth/README.md) cover depths one and two, the full restriction, the split construction, the comparisons and eight additional negative controls. See [the additional transcript](fixed-depth/expected.txt) for the witnesses. Neither suite checks the asymptotic proof.
+
+## Depth-three checks
+
+To run just the depth-three suite use
+
+```sh
+sh checks/run_depth3.sh
 ```
 
 This uses a POSIX shell and Python 3.9 or newer. All computation is local and deterministic. The Python code uses only the standard library. The runner uses `python3` by default. Set `PYTHON` to choose another interpreter. The runner starts each file in isolated mode with bytecode writes disabled. Run the files with assertions enabled.

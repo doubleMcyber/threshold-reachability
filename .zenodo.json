@@ -1,21 +1,21 @@
 {
   "upload_type": "publication",
   "publication_type": "report",
-  "version": "0.1.2",
+  "version": "0.3.0",
   "license": "cc-by-4.0",
-  "title": "A wire lower bound for directed reachability in depth-three threshold circuits",
+  "title": "Wire lower bounds for directed reachability in threshold circuits at every fixed depth",
   "creators": [
     {
       "name": "Moenius, Marlon",
       "affiliation": "Stanford University"
     }
   ],
-  "description": "Preliminary technical report on the total number of wires required for exact directed reachability in nonuniform threshold circuits of depth at most three. The model allows unrestricted real weights, shared signals and skipped levels. Includes the proof and finite checks.",
+  "description": "Preliminary technical report on wire lower bounds for exact directed reachability in nonuniform threshold circuits at every fixed depth. The model allows unrestricted real weights, shared signals and skipped levels. Each incoming occurrence counts. Includes the proofs, finite checks and a Lean formalization of the depth-three results only.",
   "keywords": [
     "threshold circuits",
     "directed reachability",
     "wire complexity",
     "circuit lower bounds"
   ],
-  "notes": "Preliminary technical report. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."
+  "notes": "Preliminary technical report, version 0.3.0. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."
 }

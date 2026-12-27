@@ -1,0 +1,63 @@
+4 tests of the literal paths, diagonal coefficient sums (2, 1, 1)
+pivot occurrences [8, 16, 24, 32] wires 273 readers 8 prefix bits 32
+distinct depth-two messages 16 projected graphs 128 accepting ties 32
+375 mark laws, max cost ratio 205627/131072
+1155 interval slope cases
+singleton options 680 obstructions 84 longest blocker chain 2
+mixed options 150 sufficient 74 obstructions 34 longest blocker chain 2
+class-weighted path tests 640 cutoffs 290 mean mismatch 303/640 mean nonpath distance 203/320
+9 matrices, two contractions, all 16 relations preserved with decoys on
+5364 vertices after contraction, 16640 query/setting pairs verified
+reject parallel table 0xffffffffffffffff query (0, 0, 0, 0, 0, 0, 0)
+reject leak table 0xffffffffffffffff query (0, 0, 0, 0, 0, 0, 0)
+reject color table 0x1 query (0, 0, 0, 0, 0, 0, 0)
+mixed ranks: 320 shifted cutoffs, 176 distinct split bins
+conditional square identities 63 record classes 320 strict prefix losses 184 missed mass 2493/8192
+4 vertices, 16 arcs including loops, 65536 graphs, reachable 49152
+13 gates, 4+8+6+4+8+7 = 37 incoming occurrences before merging
+w 0 scores [0, -1] difference -1 omitting short[2] -1
+w 1 scores [-1, 0] difference 1 omitting short[2] 0
+gates 30 wires 66
+mix at z1=0,1 on v=0,1: [(0, 0), (0, 1)] T-class size 562949953421312 Y-bin size 2
+cut 1 nonconstant occurrences 20 [('a', 1), ('b', 1), ('e0', 1), ('e1', 1), ('v', 1), ('w', 4), ('z0', 1), ('z1', 10)]
+cut 2 nonconstant occurrences 21 [('a', 3), ('b', 3), ('w', 3), ('z0', 1), ('z1', 11)]
+reference recipients ['core', 'early', 'folded', 'pair', 'raw', 'rest'] omitted ['free', 'hidden']
+reject reference-output-only list: expected +1, got -9
+reject omission core expected +1, got -1
+reject omission raw expected +1, got -1
+reject omission early expected +1, got -1
+reject omission folded expected +1, got -1
+reject omission pair expected +1, got -1
+reject omitted raw output skip: expected -9, got +2
+reject unchecked off-class word: expected -9, got +2
+reject reversed decision sign at a zero accepting score
+all four two-bit tables, 128 full-domain rows, 32 decoded queries pass
+d  S  B  C  lambda  delta  log-power  ordinary-delta
+5 15/4 13/4 51/8 1/10 10/69 50/69 1/7
+6 69/8 51/8 205/16 7/16 16/233 80/233 32/481
+7 291/16 205/16 819/32 43/40 40/1197 200/1197 1/31
+8 1197/32 819/32 3277/64 151/64 64/3881 320/3881 128/8065
+9 4851/64 3277/64 13107/128 787/160 160/19533 800/19533 1/127
+10 19533/128 13107/128 52429/256 12851/1280 1280/313549 6400/313549 512/130561
+reject d=5, lambda=1/8, margins=(-1/16, 0)
+reject d=6, lambda=9/20, margins=(0, -1/16)
+d  IPS  standalone  ScaleShift  combined  combined-log  graph  (2/3)^d
+2 1/2 2/3 13/19 1 1 1 4/9
+3 1/6 4/15 13/48 1/3 16/3 2/3 8/27
+4 1/16 8/69 2/17 1/7 46/7 4/13 16/81
+5 1/40 16/291 52/933 1/15 106/15 10/69 32/243
+6 1/98 32/1197 104/3839 1/31 226/31 16/233 64/729
+7 1/238 64/4851 16/1197 1/63 466/63 40/1197 128/2187
+8 1/576 128/19533 416/62663 1/127 946/127 64/3881 256/6561
+9 1/1392 256/78387 832/251481 1/255 1906/255 160/19533 512/19683
+10 1/3362 512/314061 128/77507 1/511 3826/511 1280/313549 1024/59049
+REJECT depth-two sign bit 0 difference -1 decoded 1
+REJECT unchecked word (1, 0, 1, 1) expected -9 got 2
+REJECT --mark-adaptive (1, 1, Fraction(1, 16), Fraction(1, 16), 0, Fraction(1, 8), Fraction(3, 128))
+375 mark laws, max cost ratio 205627/131072
+REJECT --closed-derivative (1, 2, 1, Fraction(1, 4), Fraction(3, 4), 0)
+REJECT --count-only ((3, 5, 9), (17, 33, 65))
+REJECT --no-flips (1, (0, 0), 0, Counter({(0, 0): Fraction(1, 1), (0, 1): Fraction(0, 1), (1, 0): Fraction(0, 1), (1, 1): Fraction(0, 1)}), {(0, 0): Fraction(1, 4), (0, 1): Fraction(1, 4), (1, 0): Fraction(1, 4), (1, 1): Fraction(1, 4)})
+REJECT --one-cutoff (5, Fraction(205, 512), 5)
+mixed ranks: 320 shifted cutoffs, 176 distinct split bins
+REJECT --tag-uses-u V-fiber depends on U
