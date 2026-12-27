@@ -1,0 +1,17 @@
+forward vertices 156 fixed ones 72, fixed zeros 23540 literal counts [(('U', -1), 16), (('U', 1), 16), (('V', -1), 16), (('V', 1), 16), (('X', -1), 4), (('X', 1), 4), (('Y', -1), 4), (('Y', 1), 4), (('outside', 1), 644)]
+transpose vertices 156 fixed ones 72, fixed zeros 23540 literal counts [(('U', -1), 16), (('U', 1), 16), (('V', -1), 16), (('V', 1), 16), (('X', -1), 4), (('X', 1), 4), (('Y', -1), 4), (('Y', 1), 4), (('outside', 1), 644)]
+per orientation, extreme decoys 65536 reached 32768
+negative control: second exit changes both answers from 0 to 1
+cell (1,0) x 0 scores [0, -1]
+cell (1,0) x 1 scores [-1, 0]
+pivot gate fan-out 4095 F 53235 unique signals 13 mean I size 4095/4096
+reference-only control [False, True]
+fresh reference swing 1/64 versus adaptive 1, rank-one conditional 1
+marked gates 0 E agreements 1 2 sum eta 1
+marked gates 2 E agreements 1 2 sum eta 1
+256 word combinations at each fixed grid point, only 16 when one reference is reused across groups
+two-tail jumps 585 one-tail failure at sums (-1, 0)
+fixed-half orders 96 split tags 12 representative errors 12
+REJECT inconsistent tie order at (half, bins, labels) ((0, 0, 1), 3, [1, 1, 0, 0, 0, 0, 0, 0])
+scalar budgets 20475 short-message counts for m from 4 through 128
+REJECT score sign x 0 scores [0, -1] decoded 1
