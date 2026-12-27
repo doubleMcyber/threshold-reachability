@@ -1,8 +1,8 @@
 # Wire lower bounds for directed reachability in threshold circuits at every fixed depth
 
-[Preliminary report, version 0.3.0](report/report.pdf) · [LaTeX source](report/report.tex) · [Fixed-depth proof](proofs/fixed-depth/PROOF.md) · [Depth-three proof](proofs/PROOF.md)
+[Preliminary report, version 0.3.1](report/report.pdf) · [LaTeX source](report/report.tex) · [Fixed-depth proof](proofs/fixed-depth/PROOF.md) · [Depth-three proof](proofs/PROOF.md)
 
-Archived on Zenodo as version 0.3.0: [doi:10.5281/zenodo.25697285](https://doi.org/10.5281/zenodo.25697285).
+Archived on Zenodo as version 0.3.0: [doi:10.5281/zenodo.25697285](https://doi.org/10.5281/zenodo.25697285). Version 0.3.1 changes only the layout of the report (amsart, Latin Modern); its text, proofs and checks are those of version 0.3.0.
 
 
 Let $N=n^2$ be the number of ordered adjacency bits, including loops. A nonuniform threshold circuit of depth at most $d$ must decide whether vertex $1$ reaches vertex $n$ on every directed graph. A gate accepts a real affine score of zero or more. Fan-in and sharing are unrestricted. The wire count $W$ charges each incoming occurrence, including repeated uses, raw input reads and skips.
@@ -54,7 +54,7 @@ sh checks/run_all.sh
 
 The [finite checks](checks/README.md) use only the standard library. The runner checks subprocess exit codes and compares all output with the [depth-three transcript](checks/expected.txt) and the [additional transcript](checks/fixed-depth/expected.txt). A successful run exits zero. Lines beginning with `REJECT` identify invalid variants. Set `PYTHON` to select an interpreter in place of `python3`.
 
-To rebuild the PDF, use a full TeX Live installation with pdfLaTeX and latexmk. The source uses New PX, Source Sans Pro, microtype, titlesec, fancyhdr, xurl and standard LaTeX packages. The references are included in the source.
+To rebuild the PDF, use a full TeX Live installation with pdfLaTeX and latexmk. The source uses the amsart class with Latin Modern, microtype, enumitem, xurl, hyperref and standard LaTeX packages. The references are included in the source.
 
 ```sh
 cd report

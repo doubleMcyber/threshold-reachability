@@ -1,16 +1,11 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1.05in,top=1.07in,bottom=1.02in,headheight=15pt,headsep=19pt,footskip=27pt]{geometry}
-\usepackage{amsmath,amsthm}
-\usepackage{newpxtext,newpxmath}
-\usepackage[scale=0.93]{sourcesanspro}
-\usepackage{microtype,xcolor,enumitem,fancyhdr,titlesec,needspace}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,enumitem}
 \usepackage{xurl}
-\usepackage[unicode,hypertexnames=false,colorlinks=true,bookmarksnumbered=true]{hyperref}
-\definecolor{Ink}{HTML}{15324A}
-\definecolor{Accent}{HTML}{00645F}
-\definecolor{Muted}{HTML}{4D6171}
-\hypersetup{linkcolor=Accent,citecolor=Accent,urlcolor=Accent}
+\usepackage[unicode,hypertexnames=false,hidelinks,bookmarksnumbered=true]{hyperref}
 \urlstyle{same}
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
@@ -18,52 +13,34 @@
 \newcommand{\reportauthor}{\detokenize{Marlon Moenius}}
 \newcommand{\reportaffiliation}{\detokenize{Stanford University}}
 \newcommand{\reportdate}{\detokenize{27 December 2026}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot[R]{\small\sffamily\color{Ink}\thepage}
-\renewcommand{\headrulewidth}{0.35pt}
-\titleformat{\section}{\sffamily\bfseries\Large\color{Ink}}{\thesection}{0.65em}{}
-\titleformat{\subsection}{\sffamily\bfseries\large\color{Ink}}{\thesubsection}{0.6em}{}
-\titleformat{\paragraph}[runin]{\bfseries\color{Ink}}{}{0pt}{}[.]
-\titlespacing*{\section}{0pt}{2.5ex plus .5ex minus .3ex}{1.1ex}
-\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .3ex}{.7ex}
-\titlespacing*{\paragraph}{0pt}{1.25ex plus .3ex minus .2ex}{.48em}
 \setlist{leftmargin=1.7em,itemsep=.25em,topsep=.4em,parsep=0pt}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{.15em plus .04em}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{3em}
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
 \raggedbottom
-
+\newcommand{\genthmname}{}
+\newtheorem*{genthm}{\genthmname}
+\newenvironment{named}[1]{\renewcommand{\genthmname}{#1}\begin{genthm}}{\end{genthm}}
 \newcommand{\reporttitle}{Wire lower bounds for directed reachability in threshold circuits at every fixed depth}
 \hypersetup{pdftitle={\reporttitle},pdfauthor={\reportauthor},
-  pdfsubject={Exact computation with real affine thresholds, version 0.3.0}}
-\fancyhead[L]{\small\sffamily\color{Muted}Directed reachability in threshold circuits}
-\fancyhead[R]{\small\sffamily\color{Muted}Fixed depth}
-\fancyfoot[L]{\small\sffamily\color{Muted}Preliminary technical report, version 0.3.0}
+  pdfsubject={Exact computation with real affine thresholds, version 0.3.1}}
+\title[Wire lower bounds for reachability at fixed depth]{Wire lower bounds for directed reachability in threshold circuits at every fixed depth}
+\author{\reportauthor}
+\makeatletter
+\g@addto@macro\@setauthors{\par\vspace{3pt}{\centering\normalfont\small \reportaffiliation\par}}
+\makeatother
+\address{\reportaffiliation}
+\date{\reportdate. Preliminary technical report, version 0.3.1 (layout revision of version 0.3.0; text unchanged)}
+
 \begin{document}
-\pagenumbering{roman}
-\thispagestyle{empty}
-\pdfbookmark[0]{Main theorem}{main}
-\noindent{\sffamily\bfseries\color{Accent}PRELIMINARY TECHNICAL REPORT\enspace / \enspace VERSION 0.3.0}\hfill
-{\sffamily\color{Muted}\reportdate}\par
-\vspace{3pt}
-\noindent{\color{Accent}\rule{\linewidth}{1.1pt}}\par
-\vspace{8pt}
-{\raggedright\sffamily\bfseries\color{Ink}\fontsize{24}{26}\selectfont
-Wire lower bounds for directed reachability\\
-in threshold circuits at every fixed depth\par}
-\vspace{8pt}
-\noindent{\sffamily\large\reportauthor}\qquad{\sffamily\color{Muted}\reportaffiliation}\par
-\vspace{9pt}
-
-\noindent\textbf{Abstract.}
+\begin{abstract}
 We give superlinear wire lower bounds for exact directed reachability at each fixed threshold depth $d\ge2$. At depth four the bound is $\Omega(N^{17/13}/(\log_2 N)^{4/13})$. At larger depths a restriction preserves programmable paths while simplifying the signals that read them. Near the output we keep a separate word for choosing an address. Comparing two output scores recovers one bit of a table. The proof counts how many bits the circuit can describe through the signals that survive.
+\end{abstract}
 
-\paragraph{Main theorem}
+\maketitle
+
+\begin{named}{Main theorem}
 Let $R_n$ be directed reachability from vertex $1$ to vertex $n$, on all $N=n^2$ ordered adjacency bits including loops. Consider a nonuniform directed acyclic circuit of depth at most $d$ with one output. A gate on Boolean signals returns $[b+\sum_i a_i z_i\ge0]$ for arbitrary real coefficients and bias. Ties accept. Fan-in and sharing are unrestricted. Depth counts gates on a longest path. The wire count $W$ charges every incoming occurrence, including repeated uses, raw input reads and skips, also at the output.
 
 Suppose the circuit computes $R_n$ exactly on every graph. At depth one no such circuit exists for $n\ge4$. For each fixed integer $d\ge2$ there are a constant $c_d>0$ and a finite $n_d$ such that for every integer $n\ge n_d$ every such circuit satisfies
@@ -83,20 +60,19 @@ For every $d\ge5$ put $h=d-3$, $x=2^h$ and take $\kappa=4$ for even $h$ and $\ka
  \delta_d=\frac{50x}{96x^2-40x+\kappa}
        \sim \frac{25}{6}\,2^{-d},\qquad p_d=5\delta_d .
 \end{equation}
+\end{named}
+
 Both the constant and the onset may depend on $d$. The asymptotic describes the exponents as $d$ increases. It gives no uniform onset or bound for growing depth.
 
-\paragraph{Scope}
+\paragraph{Scope.}
 The result concerns exact computation and wire cost. It yields neither an average-case bound nor a gate bound of the displayed order. It does not meet the Chen--Tell bootstrapping criterion or separate $\mathrm{TC}^0$ from $\mathrm{NC}^1$ (Section~\ref{sec:20}).
 
-\clearpage
-\pdfbookmark[0]{Guide to the proofs}{guide}
-\noindent{\sffamily\bfseries\LARGE\color{Ink}Guide to the proofs}\par
-\vspace{5pt}
+\section*{Guide to the proofs}
 
-\noindent The proof for depth three comes from the earlier public report, version 0.1.2 \cite{Earlier}. Sections 1--9 keep its statements and display numbers. The proof for depth four uses the general restriction specialized to one full fold. For greater fixed depths the final restriction separates the word from the switches.
+The proof for depth three comes from the earlier public report, version 0.1.2 \cite{Earlier}. Sections 1--9 keep its statements and display numbers. The proof for depth four uses the general restriction specialized to one full fold. For greater fixed depths the final restriction separates the word from the switches.
 
 \newcommand{\guideentry}[3]{\par\vspace{1.1em}\noindent\begin{minipage}{\linewidth}
-{\sffamily\bfseries\color{Ink}#1}\hfill{\sffamily\color{Muted}#2}\par
+{\bfseries #1}\hfill{#2}\par
 \smallskip\noindent#3\end{minipage}\par}
 \guideentry{Depth three}{Sections 1--9\quad p.~\pageref{depththree}}{The two trees address an independent table of bits. At one reference input, count every recipient of a changing signal. Preserve the signals needed for that count on a grid of queries. The pruned-wire alternative \eqref{eq:2} implies \eqref{eq:1}.}
 \guideentry{Depths one and two}{Section~\ref{sec:10}\quad p.~\pageref{sec:10}}{Two short paths rule out a single gate. At depth two a public choice of the least-read position suffices. The message contains only lengths of prefixes.}
@@ -106,31 +82,17 @@ The result concerns exact computation and wire cost. It yields neither an averag
 \guideentry{Scope, comparisons and verification}{Sections 20--23\quad p.~\pageref{sec:20}}{The comparisons distinguish the two input lengths in parity and reachability. The formal proof in Lean covers depth three only. The other depths have paper review only. No human referee has checked these proofs. Novelty remains unknown.}
 
 \vspace{1.1em}
-\noindent{\sffamily\bfseries\color{Ink}Reading the notation}\par
-\smallskip
-\noindent After full fold $i$, $P_i$ gives the sampling density and $H_i$ caps the surviving reads per position across the cut. In the final split, $Q$ carries the word and $Z$ carries the switches and masks. The records in Sections 16 and 18 prove that suitable words exist. Section 19 explains why the decoder can find words without receiving the records.\par
-\vfill
-\noindent{\color{Accent}\rule{\linewidth}{.6pt}}\par
-\smallskip
+\paragraph{Reading the notation.} After full fold $i$, $P_i$ gives the sampling density and $H_i$ caps the surviving reads per position across the cut. In the final split, $Q$ carries the word and $Z$ carries the switches and masks. The records in Sections 16 and 18 prove that suitable words exist. Section 19 explains why the decoder can find words without receiving the records.\par
+\medskip
 \noindent{\small The companion proofs include a display crosswalk for each part. Logarithms are binary unless written $\ln$. Sections 1--9 use $L=\log_2 n$ and Sections 10--19 use $L=\log_2 N$.}\par
 
-\clearpage
-\pagenumbering{arabic}
-\fancyhead[R]{\small\sffamily\color{Muted}Depth three}
+\bigskip
 \phantomsection\label{depththree}
-\noindent{\sffamily\bfseries\color{Accent}DEPTH THREE}\hfill
-{\sffamily\color{Muted}Sections 1--9}\par
-\vspace{3pt}
-\noindent{\color{Accent}\rule{\linewidth}{1.1pt}}\par
-\vspace{8pt}
-{\raggedright\sffamily\bfseries\color{Ink}\fontsize{24}{26}\selectfont
-A wire lower bound for directed reachability\\
-in depth-three threshold circuits\par}
-\vspace{8pt}
-\noindent{\sffamily\large Theorems 1 and 2}\qquad{\sffamily\color{Muted}From version 0.1.2 \cite{Earlier}}\par
-\vspace{9pt}
+\section*{Depth three: Sections 1--9}
 
-\noindent\textbf{Abstract.}
+\noindent\emph{A wire lower bound for directed reachability in depth-three threshold circuits.} Theorems 1 and 2, from version 0.1.2~\cite{Earlier}.
+
+\paragraph{Abstract.}
 We give an $\Omega(N^{5/3}/(\log N)^{4/3})$ lower bound on the number of wires needed to compute directed reachability exactly from $N=n^2$ adjacency bits by a threshold circuit of depth at most three. The gates may have arbitrary real weights, and the circuit may share their outputs and skip levels. We place a table of independent bits between two address trees. Comparing two settings of a single control bit recovers a selected table entry from the difference of the output scores. A coupling gives two switch words at each tree level. Together they reach almost all entries while keeping each bottom gate that reads the control bit constant across addresses at each setting. This lets us count middle gates at one reference address and charge their actual incoming wires.
 
 % Mathematical text
@@ -139,28 +101,32 @@ Write $R_n$ for the indicator of a directed path from vertex $1$ to vertex $n$ i
 
 A circuit is a finite nonuniform directed acyclic graph with one output. Each gate on Boolean signals $z_i$ returns $[b+\sum_i a_i z_i\ge 0]$, with $b,a_i\in\mathbb R$. There is no restriction on fan-in, fan-out, precision or margin. Raw inputs may enter any gate. Depth counts the largest number of gates on a path. The cost $W$ counts incoming occurrences at all gates, including the output. A signal used by two recipients costs two wires. The bias is free.
 
-\paragraph{Theorem 1}
+\begin{named}{Theorem 1}
 There are absolute constants $c_*>0$ and $n_0$ such that for every integer $n\ge n_0$, every such circuit of depth at most three that agrees with $R_n$ on every input satisfies
 \begin{equation}\tag{1}\label{eq:1}
  W \ge c_*\,\frac{n^{10/3}}{(\log n)^{4/3}}
      = 2^{4/3} c_*\,\frac{N^{5/3}}{(\log N)^{4/3}} .
 \end{equation}
+\end{named}
+
 For each fixed $0<\delta<1/3$ this implies $W\ge n^{3+\delta}$ for all sufficiently large $n$, with the onset allowed to depend on $\delta$.
 
-\paragraph{A more precise statement}
+\paragraph{A more precise statement.}
 Absorb constant gates into their recipients' biases, merge parallel incoming wires by adding their coefficients, and delete zero wires and unused gates. Repeat until stable. Every surviving nonoutput gate with only raw inputs is a \emph{bottom gate}. Call every other nonoutput gate a \emph{middle gate}. A middle gate has a gate predecessor and a successor. The depth bound forces every gate predecessor to be bottom and its only recipient to be the output. Bottom gates may feed the output directly.
 
 In the pruned circuit, let $B$ count raw wires to bottom gates, $F$ bottom-to-middle wires and $M$ raw wires to middle gates. Keep these classes throughout subsequent input substitutions. In particular $B+M+F\le W$ for the original circuit. Each nonoutput gate has an incoming wire in one of these counts. For $n\ge3$ the direct arc and each arc of the path through vertex $2$ are essential, as seen by keeping just the other arcs of the chosen path. A constant or a bare input cannot suffice.
 
-\paragraph{Theorem 2}
+\begin{named}{Theorem 2}
 There are absolute constants $c_1,c_2>0$ and $n_1$ such that for every integer $n\ge n_1$ and every depth-at-most-three circuit computing $R_n$ on every input, at least one of the following inequalities holds, with $L=\log n$.
 \begin{equation}\tag{2}\label{eq:2}
  B\ge c_1\frac{n^{7/2}}{L}
  \qquad\text{or}\qquad
  M+F\left(L+\frac{\sqrt B}{n}\right)\ge c_2\frac{n^4}{L^2}.
 \end{equation}
+\end{named}
 
-\paragraph{Deduction of Theorem 1}
+
+\paragraph{Deduction of Theorem 1.}
 Put $T=n^{10/3}/L^{4/3}$. In the first case $W/T\ge c_1 n^{1/6}L^{1/3}$. In the second use $L\ge1$ to get
 \begin{equation}\tag{2a}\label{eq:2a}
  M+F(L+\sqrt B/n)
@@ -169,7 +135,7 @@ Put $T=n^{10/3}/L^{4/3}$. In the first case $W/T\ge c_1 n^{1/6}L^{1/3}$. In the 
 \end{equation}
 The arithmetic and geometric means of $B,(W-B)/2,(W-B)/2$ give the last inequality, including both endpoints. At least one summand on the right is at least $c_2n^4/(2L^2)$. Hence either $W\ge (c_2/2)n^4/L^3$ or $W\ge(3\sqrt3\,c_2/4)^{2/3}T$. The first of these divided by $T$ tends to infinity. This proves \eqref{eq:1} since $\log N=2L$.
 
-\paragraph{Proof plan for Theorem 2}
+\paragraph{Proof plan for Theorem 2.}
 Encode $m$ independent table bits with one fixed circuit. Choose an initial restriction independently of the table and pay to describe later choices that depend on it. At each address vary one logical bit, the pivot. The affected gates might depend on the address. We preserve all bottom gates reading the pivot across a whole grid at each setting. A single list of middle gates then suffices for all addresses. If both costs in \eqref{eq:2} are small, the description of the table is too short.
 
 \section{A table inside a reachability instance}
@@ -218,7 +184,7 @@ Consider a finite collection of decoy bits $D_i$ and a finite set of gates $g$ w
 \end{equation}
 Take $\operatorname{sgn}(0)=0$. Mixing over the shifts can introduce dependence among the bits.
 
-\paragraph{Interval estimate}
+\paragraph{Interval estimate.}
 Fix a gate $g$. Suppose that on a set of decoys $E$ we have $|a_{gi}|\ge v>0$ and $\Lambda=\sum_{i\in E}\lambda_{gi}>0$. If an interval $I$ of length at most a fixed multiple of $v$ is chosen independently of this collection's shifts and bits, then
 \begin{equation}\tag{5}\label{eq:5}
  \Pr\left(\sum_i a_{gi}D_i\in I\right)\le C/\Lambda .
@@ -237,7 +203,7 @@ Integrate against $dz/2$ on $[-1,1]$. The sum of the two tails changes by at mos
 \end{equation}
 Average using the second moments of the $c_i$ to obtain \eqref{eq:5}. A bounded number of half-open intervals covers the allowed widths, including closed endpoints. No decoy value in this collection has been exposed to choose the interval.
 
-\paragraph{A second estimate}
+\paragraph{A second estimate.}
 If $h$ decoys have magnitude at least $v$, the probability is also $O(1/\sqrt h)$, even for zero amplitudes and with all shifts fixed. In this version the interval may be fixed given the shifts, before sampling the bits. To see it, write a bit with success probability $p\in[1/4,3/4]$ as an equal mixture of a fair bit and one with probability $2p-1/2$. Use independent mixture choices. By variance, fewer than $h/4$ fair components occur with probability at most $4/h$.
 
 Otherwise condition on all remaining bits and reflect negative signs. Among the $h'$ fair bits the subsets whose sums lie in a given half-open interval of width $v$ form an antichain. For the Littlewood--Offord antichain argument see Erd\H{o}s \cite[Thm.~1, p.~898]{Erdos}. For the permutation count see the proof of Sperner's theorem \cite[Thm.~12.1, pp.~75--76]{Chains}. A chain obtained by adding the elements in random permutation order visits a given $j$-set with probability $1/\binom{h'}{j}$ and visits at most one member of the antichain. Thus the fraction of subsets in it is bounded by the central binomial mass. For $h'=2j$ this mass is $\prod_{i=1}^j(1-1/(2i))\le1/\sqrt{j+1}$, by taking logarithms and bounding the harmonic sum from below. The next odd size has no larger central mass. A constant cover again handles endpoints and fixed multiples of $v$.
@@ -272,7 +238,7 @@ Given $d$, at most $\Delta$ bottom gates read it. Make a fresh allocation on $U,
 \end{equation}
 The harmonic sum through $2w^2$ is at most $4\ell$ for large $r$. The total added per gate is at most $A/25$, so at most $2\Delta A/25=2m/25$ cells close. A closed cell cannot be live, but if it lies outside the programmed rectangles it still receives a decoy. All rankings precede placement.
 
-\paragraph{Order of choices}
+\paragraph{Order of choices.}
 Choose $d$, then the selector allocation and layout using $d$ and no $Y$ values. Use independent shifts and sampling randomness for the two collections of decoys conditional on $d$ and the layout. The $Y$ law depends only on $d$ once the circuit is fixed. Draw one independent uniform reference word per group independently of these variables. The circuit, layout, pivot identity, sampled decoy bits and reference words are shared information independent of $X$. The continuous shifts need not be shared. We will define a list of gates from the environment and $X$ before inspecting any reference word. Alternative words may depend on $X$ and will be transmitted. We will use \eqref{eq:6} for changes at the reference only.
 
 \subsection{Placement probabilities}
@@ -280,7 +246,7 @@ On either side more than $3w/4$ rows have at most $w/4$ closed cells. Otherwise 
 
 Given the rows, at most two draws can make a particular position live. A specified position is live with probability $O(1/r)$. A pair on distinct rows of one side, or on opposite sides, is jointly live with probability $O(1/r^2)$ by the sequential conditional bounds. Two live positions on the same row of one side belong to the same group.
 
-\paragraph{Rectangle estimate}
+\paragraph{Rectangle estimate.}
 For a fixed list of $H\ge1$ \emph{distinct} cells of the combined selectors chosen before placement, uniformly given $d$,
 \begin{equation}\tag{7a}\label{eq:7a}
  \Pr(\text{at least }H/2\text{ listed cells are in the rectangles})
@@ -341,14 +307,14 @@ The records will guide the choice of alternatives. They are never supplied to th
 
 We need a joint law of two words per group. Both words must have the same record. Conditional on the record, each separately must be uniform among all words having that record. Different groups use independent pairs in the fixed environment. We first prove that any such coupling, using records with their uniform-word probabilities, preserves all pivot readers across the grid with probability $1-o(1)$, separately at each $y$. The next section constructs a coupling with good coverage as well.
 
-\paragraph{Unmarked readers}
+\paragraph{Unmarked readers.}
 Mixing over records gives a uniform word for either option. At any one fixed query $e$ the chosen bits are therefore independent and fair. For a reader with nonzero slope $c_g$, the centered score has moment generating function
 \begin{equation}\tag{8e}\label{eq:8e}
  \prod_i\cosh(t c_{gi}/2)\le\exp(t^2\|c_g\|_2^2/8).
 \end{equation}
 This follows by comparing the power series for $\cosh x$ and $\exp(x^2/2)$. For an unmarked reader the center has magnitude greater than $\ell^2\|c_g\|_2$ at each $y$. Apply the exponential bound with $|t|=4\ell^2/\|c_g\|_2$. The probability of disagreeing with the sign test at the center is at most $2\exp(-2\ell^4)$. A zero slope gives no variation. A union over at most $2m\Delta$ tests costs $o(1)$.
 
-\paragraph{Marked readers}
+\paragraph{Marked readers.}
 For fixed $e,y$ replace reference groups by the indicated words one at a time. Fix both words in every other group. Acceptance is a suffix in the current group's order for the gate, including an entire tied block at equality. A change requires the reference to lie in the unique bin split by the cutoff, if there is one. The reference is uniform \emph{before conditioning on its own record}. If $2^p\ge K$ the bin has size at most $\lceil2^p/K\rceil$, so this probability is at most $2/K$. Otherwise occupied bins are singletons. The partner lies in the same bin. Independence between groups justifies fixing the others. The union bound is at most $2ms(2\ell)(2/K)=o(1)$.
 
 Thus with probability $1-o(1)$ each pivot reader gives its reference answer for every query at each fixed $y$. Call this event \emph{preservation}. The two answers for different $y$ may differ. The proof neither rounds scores nor assumes that distinct queries are independent.
@@ -407,7 +373,7 @@ Fix a positive-probability record class. Couple the conditional child vector to 
 
 Now draw $Q$ uniformly. Use the conditional word law just obtained at $Q$ for one word and at the bitwise complement of $Q$ for the other, with the same record. Both words are uniform in the class. Whenever their children agree at a coordinate, at least one child differs from its corresponding fair bit. Thus the expected number of agreeing parents, averaged over the record, is at most $2\sum_i\eta_i$. The class probabilities are those of a uniform word. The first marginal is exactly the uniform reference law, so an already drawn reference can be retained by sampling the second word from this finite joint law conditional on the first. Do so independently in each group. This implements the coupling required for preservation.
 
-\paragraph{Coverage}
+\paragraph{Coverage.}
 A leaf is certainly attainable if the two options disagree at every parent on its path. A path uses only one parent at a level, so one choice of the whole word at that level suffices. A parent in a level of $b$ parents accounts for a fraction $1/b$ of the leaves. By \eqref{eq:8g} and \eqref{eq:8k} the expected fraction lost is bounded by the sum over $\ell$ levels of $2\sum_i\eta_i/b$, which is $o(1)$ on each side. Every attainable pair is available because the two trees have separate groups. The expected fraction of missed cells is therefore $o(1)$. This calculation precedes any conditioning on preservation.
 
 \section{Describing the signals that survive}
@@ -450,7 +416,7 @@ For the recurrence and the general-position count see Stanley \cite[Lemma~2.1, p
 For fixed previous fields, order the possible tables lexicographically. The gate index and both table indices, one per $y$, cost $O(\ell^2)$ bits in total. This counts finite sets. It imposes no algorithm for computing with arbitrary real numbers and no margin bound.
 
 \section{Decoding and the contradiction}
-\paragraph{The message}
+\paragraph{The message.}
 The shared information consists of the fixed circuit and the initial choices, including the reference words, independent of $X$. When the mark bound or preservation fails, send a flag and all $m$ bits. This branch costs $o(m)$ in expectation by \eqref{eq:8c} and the preservation proof. Otherwise use the other flag and send the following fields.
 \begin{enumerate}
 \item Send the alternative word in every group, $O(r)$ bits in all. The decoder can now compute the two paths at every query.
@@ -459,7 +425,7 @@ The shared information consists of the fixed circuit and the initial choices, in
 \end{enumerate}
 The decoder needs neither the marked set nor any bin or tag. For a represented cell take the first query reaching it. In the output score difference the bias cancels, as do direct raw terms other than the known pivot term. Direct unlisted bottom gates are unchanged. Middle gates outside $\mathcal I$ cancel by preservation. Every remaining difference is given by a transmitted table. Equation \eqref{eq:4} now recovers the cell. Every valid message determines the entire table for fixed shared information.
 
-\paragraph{Length}
+\paragraph{Length.}
 Bound the nonnegative list charges on the successful branch by their unconditional expectations. From \eqref{eq:9} and \eqref{eq:10}, including the counts and flag, the message length $D_{\rm msg}$ satisfies
 \begin{equation}\tag{10b}\label{eq:10b}
 \begin{aligned}
@@ -471,10 +437,10 @@ Bound the nonnegative list charges on the successful branch by their uncondition
 \end{equation}
 Indeed, \eqref{eq:3} and \eqref{eq:5b} give $\ell\Delta=O(\ell^3+c r^{3/2})=o(m)$, $\ell B/r^{3/2}\le cm$ and $\sqrt\Delta\le\sqrt{32}(\ell+\sqrt B/r)$. The small terms are uniform for $c\le1$. Choose $c$ sufficiently small once and then $r$ sufficiently large so the mean is at most $m/8$.
 
-\paragraph{Counting}
+\paragraph{Counting.}
 Fix a realization of the shared choices for which the mean over uniform $X$ and the remaining encoder randomness is at most $m/8$. Markov's inequality gives probability at least $3/4$ of length at most $m/2$. In particular, at least half of the $2^m$ data strings admit some valid message that short. They must have distinct messages. But there are only $2^{\lfloor m/2\rfloor+1}-1<2^{m-1}$ such binary strings for $m\ge4$. This contradicts \eqref{eq:3}. The count requires no prefix condition on the whole code.
 
-\paragraph{Every large input size}
+\paragraph{Every large input size.}
 Put $Q=64C_0$. We have $n/Q<r\le n$ and $\ell\le L$. If the first inequality in \eqref{eq:3} fails, then $B>cQ^{-7/2}n^{7/2}/L$. If the second fails, then
 \begin{equation}\tag{10c}\label{eq:10c}
  Q\left[M+F(L+\sqrt B/n)\right]
@@ -484,11 +450,9 @@ Put $Q=64C_0$. We have $n/Q<r\le n$ and $\ell\le L$. If the first inequality in 
 Thus $c_1=cQ^{-7/2}$ and $c_2=cQ^{-5}$ work in \eqref{eq:2} for every sufficiently large integer $n$. This proves Theorem 2 and completes the proof of Theorem 1. \hfill$\square$
 % End of mathematical text
 
-\clearpage
-\fancyhead[R]{\small\sffamily\color{Muted}Fixed depth}
 \section{Depths one and two}\label{sec:10}
 
-\paragraph{Depth one}
+\paragraph{Depth one.}
 On four vertices use just two length-two paths with distinct internal vertices. Give their arcs the respective values $x,y$ and $1-x,1-y$. Isolate any extra vertices, keeping the terminals $1,n$. The answer is equality. An affine score on this square has the same sum on the two diagonals. Accepting equality would make one sum nonnegative and the other strictly negative. A bare input or constant cannot give equality either.
 
 \subsection{A fixed table and a least-read position}
@@ -765,7 +729,7 @@ For each test order all words of a side by their contribution, breaking ties lex
 
 For each test and query pair replace the left word, then the right. Condition on the indices and orientations and the other side's words. The current side's reference is uniform. A change requires a bin split by a cutoff. There is at most one such bin and its mass is at most $2/K_0$, or zero for singleton bins. Union over two replacements, two pivot values, at most $2H$ tests and $r^2$ pairs costs $o(1)$. This estimate precedes conditioning on the current record.
 
-\paragraph{Attaining a leaf}
+\paragraph{Attaining a leaf.}
 Write $\operatorname{Ent}$ for entropy in bits, with conditional entropy averaged over the conditioning variables. For a uniform $p$-bit word $Z$, fix an order and a subset $S$. Put
 \begin{equation}\tag{Q3}\label{eq:Q3}
  d_i=1-\operatorname{Ent}(Z_i\mid R,Z_{<i}),\qquad
@@ -780,7 +744,7 @@ Given the leaf, indices and record, the required bits on that path are uniform b
 \end{equation}
 Indeed the deficit equals $\sum P(v)\log_2(P(v)/U(v))$. Grouping into the indicated set and its complement can only lower this sum, since the within-group divergences are nonnegative by $\ln x\le x-1$. The binary divergence as a function of its first probability has value and derivative zero at equality and second derivative at least four. Integrate and use continuity at endpoints. Sample the coupled path bits conditionally on the actual target for each leaf. The same orientations work for this sampling across leaves because only the individual marginals enter the estimate. A match attains its leaf. Cauchy's inequality bounds the expected missed fraction by $\sqrt{B\ell/(2r)}=o(1)$.
 
-\paragraph{A common word for coding}
+\paragraph{A common word for coding.}
 Draw $p$ independent fresh uniforms on $[0,1]$. Comparing them to $1/2$ gives a common fair word $V$. Complete each leaf's word in a fixed order off its path using conditional bit probabilities given its record, path bits and earlier completions. Reuse the uniform at each position across leaves. Within a single completion the uniforms used are independent. Given a leaf and indices, averaging over orientations and path sampling makes the completed word uniform in its record class conditional on $R$.
 
 The path costs at most $\ell$ differences from $V$. At other positions the expected disagreement is the mean absolute conditional bias from $1/2$. With path bits first, the chain rule and $1-h_2(t)\ge2(t-1/2)^2$ for binary entropy bound the sum of squared mean biases by $B/2$ after averaging over records. The inequality follows by integrating the second derivative of binary entropy. By Cauchy the expected distance is at most
@@ -914,7 +878,7 @@ The mass $\beta$ of atoms larger than $2^{-k/2}$ in this law is at most $2(d_i+1
 \end{equation}
 For different vectors flip a coordinate of $U_i$ on which the vectors differ. The cross term cancels. Cauchy's inequality now gives mean absolute signed bias at most $2(d_i+1)/k+2^{-k/4}$. This also bounds the mean entropy deficit of the bit, since concavity on each side of $1/2$ gives $1-h_2(z)\le|2z-1|$.
 
-\paragraph{Why late paths have a smaller cost}
+\paragraph{Why late paths have a smaller cost.}
 Use the chain rule on measurements in level order, emitting one bit of each late path at each level, in tree order. For a lower bound on a conditional entropy we can reveal earlier $V$ strings. Together with $U$ these determine the earlier measurements and the current node. Within that tree and level also reveal the strings preceding the node. Partitioning by the node index shows that the remaining law there is $P_i^*$, because the path to it was determined by earlier levels. The future $U$ strings are independent. The choice of node does not use $U_i$.
 
 At a late level with $b$ nodes per tree, a term is charged only if its tree reaches that node. Conditional on all $V$, its probability over $U$ is exactly $1/b$ whenever all ancestor $V$ strings are nonzero. Each ancestor then takes an independent fair bit. The exceptional probability is at most $(\log_2 t)2^{-100L}$ per node. As $d_i$ depends on $T,V_{<i}$, is at most $k$, and the bit deficit is at most one, the total deficit charged at this level is at most
@@ -968,13 +932,13 @@ Missing switches can only delete paths. Summing $b a_b\le2\sqrt{bP}$ over geomet
 
 Take five disjoint collections, each of $3^j$ consecutive matrices as in the matching construction. Use initial width $\lfloor(n-2)/(5(3^j+1))\rfloor$. After $j$ folds the five boxes will serve as a connector, a word box $Q$ and a triple for $Z$. Prescribe every boundary connection and every data bit before any fold, as follows.
 
-\paragraph{Connector}
+\paragraph{Connector.}
 Use one label per boundary port index at cut $j$, linking each end back to its start. Partition labels into terminals and a pool as in \eqref{eq:R1}. Reserve fixed fractions of terminals for links from the source to starts and from ends to the sink.
 
-\paragraph{Word and switch interfaces}
+\paragraph{Word and switch interfaces.}
 For the first $w'$ rows of $Q$ give each a private connector terminal with a fixed arc from the terminal end to the row. Give each of the first $w'$ columns another private terminal with a fixed arc from the column to its start. Take $w'$ a small fixed fraction of the width. Join the three boxes for $Z$ in order by fixed index-preserving arcs from end to start at adjacent boundaries. At the two outer sides prescribe the $T_0'$ blocks of \eqref{eq:D4} with fixed end-to-start connections within each label. Give each label a block of $\Theta(n/T_0')$ connector terminals with arcs from every such end to all the label's starts. Use another block with arcs from all the label's ends to all those terminals' starts.
 
-\paragraph{Data}
+\paragraph{Data.}
 For every logical data leaf on each side of each copy reserve a private block of $\Theta(n/(Pt))$ connector terminals. Realize \eqref{eq:G7} from every end in its left block to every start in its right block. Keep all allocations disjoint. Use at most a sixteenth of the connector terminals for each of the two $Q$ interfaces, two $Z$ interfaces, source and sink classes and four data classes. Equal blocks rounded down suffice since all except the $Q$ allocations use $o(n)$ blocks. There remain $\Theta(n)$ ordinary terminals. These are all the external arcs. The joins give no access to discarded ports, so they have exactly the effect of consecutive boxes on complete crossings.
 
 \subsection{The first folds and the word placement}
@@ -1037,7 +1001,7 @@ Draw the independent uniform strings $U,V$ of \eqref{eq:E1}. For each mixed gate
 \end{equation}
 for every gate $g$ of $G$ with a live $Z$ coefficient, where $G_g$ denotes its output. Nonmixed gates of this kind already satisfy the equality. The common-function property can be tested from $U,T$ alone. Later choices of mask cannot split the class at one of these gates.
 
-\paragraph{Deleting multiple live inputs}
+\paragraph{Deleting multiple live inputs.}
 At the reference word delete every live $Z$ input of each $G$-gate varying on $Z$ with $l\ge2$. Let $U'$ denote this additional loss and $R'$ the surviving crossing occurrences varying with $Z$ just after $G$. We have
 \begin{equation}\tag{D9a}\label{eq:D9a}
  \begin{aligned}
@@ -1077,7 +1041,7 @@ Now draw the independent ideal early indices and orientations. Use all $c^2$ mod
 \end{equation}
 Indeed conditional on $U,T$, the seeds, indices and orientations, $V$ is uniform in its $T$-class before exposing $Y$. For at most $2H$ gates and $2c^2$ settings there is one cutoff apiece, with split-bin probability at most $2/\lceil N^6\rceil$. These are the actual switch settings, including omissions.
 
-\paragraph{Order of averaging}
+\paragraph{Order of averaging.}
 Fix any successful environment through \eqref{eq:D8}. The word is still uniform. On $U,T$ failing \eqref{eq:D9}, the $Z$ budgets or the subsequent graph conditions, use a dummy continuation with constant $Y$. On the other classes use $U,T$ and independent seeds for the routing and mask experiment. This defines records with the required range bounds everywhere. Apply \eqref{eq:E3} through \eqref{eq:E7} without filtering $U,T$ by success, then average over environments. The dummy cases cost $o(1)$ in the original law by the unconditional failure estimates. They need not be rare in every fixed layout.
 
 By \eqref{eq:E7}, the physical omission bounds and Markov applied to the missed fraction, with probability tending to one all but $o(m)$ desired queries have a common-class witness $V'$ attaining their paths in both copies. By \eqref{eq:G8} both settings of $y$ then use the same address and yield opposite answers.
@@ -1105,13 +1069,13 @@ Only $n,d$, the original circuit and fixed conventions are shared. The decoder w
 \end{equation}
 All other choices, including $U$, indices, orientations, decoys and paths, are fixed. The domain includes words outside the recorded class.
 
-\paragraph{Logical paths}
+\paragraph{Logical paths.}
 Send $U$, the indices and orientations, and the availability of logical switches and data leaves in both branches. The strings, orders and polarities follow the fixed design. These fields cost $O((u+K)L)$ bits since word lengths are $O(u)$, there are $O(K)$ switches and $Pt\le u/L$ leaves per side and copy. The decoder can follow a logical path at any word without knowing the data.
 
-\paragraph{Crossing occurrences}
+\paragraph{Crossing occurrences.}
 Send each potentially varying occurrence at cut $j$ by original wire identifier. Its description is a signed bit of $V'$, a signed $y$, or a signed indicator for a specified mode on one side. This follows on the entire domain from the first $j$ folds. Only the first path arc of a switch can change. Including the pivots and all word edges there are $O(u+K+1)$ such positions in $Q,Z$. By \eqref{eq:D6} they cost $O((u+K+1)H_-)$ occurrence records, including skips.
 
-\paragraph{Gates through the next two levels}
+\paragraph{Gates through the next two levels.}
 For every $G$-gate receiving a named occurrence send a flag indicating whether it varies on \eqref{eq:D13}. Describe each varying one. Its recipients and slots are known from the circuit. Every such sender varies on the larger cube of \eqref{eq:D7}, hence all its uses together with the other varying senders' uses number at most $E^*\le\sqrt\rho\,uH$. Describe every $J$-gate receiving such a use or an earlier named skip. Use the original gate order so the identities are known. Omitted $G,J$ outputs are constant on \eqref{eq:D13}.
 
 For a gate receiving $z$ named occurrences, its score is a known sum on the signals plus one unknown scalar. Order all $2^z$ Boolean tuples by decreasing known sum, even those never realized. Accepting tuples form a prefix with equal contributions treated alike. The prefix length costs at most $z+1$ bits. Thus we have described the gate everywhere in \eqref{eq:D13} independently of the length of $V'$. Decode $G$ before $J$. The order uses only the given circuit and requires no representation of real numbers.
@@ -1140,7 +1104,7 @@ The lower bounds count incoming wire occurrences. They give no gate bound of the
 
 The circuit must be correct on every graph, including those used to construct the addresses. No average-case guarantee follows. For example, on uniform adjacency bits the probability of no path is at most $(1/2)(3/4)^{n-2}$ just by considering the direct and two-edge paths. Neither a uniform onset nor a lower bound at growing depth is asserted.
 
-\paragraph{Chen--Tell}
+\paragraph{Chen--Tell.}
 Fix one problem $\Pi$ among balanced Boolean formula evaluation, the $S_5$ word problem and width-five directed layered connectivity. Write $m$ for that problem's own input length. A sufficient condition of Chen and Tell \cite[Theorem~2 and Corollary~3]{CT}, also stated in \cite[Appendix~A.1, p.~70:47]{ITCS}, is that for every real $c>1$, for infinitely many constant integer depths $d$, depth-$d$ $\mathrm{TC}^0$ circuits require more than $m^{1+c^{-d}}$ wires to solve $\Pi$. This would imply $\mathrm{NC}^1\ne\mathrm{TC}^0$.
 
 The gain here does not meet that criterion. Dense adjacency with one decision output is a different problem from those compact inputs. A lower bound on the whole graph function does not transfer back to a restriction. Even on the required inputs the exponents would be insufficient. For $d\ge5$ the denominator in \eqref{eq:T3} exceeds $80x^2$, so $\delta_d<5\cdot2^{-d}$. At $c=3/2$,
@@ -1152,37 +1116,37 @@ Finitely many depths cannot satisfy this quantifier. This report proves no separ
 \section{Related work and attribution}
 Novelty remains unknown. We make no priority or record claim.
 
-\paragraph{Connectivity}
+\paragraph{Connectivity.}
 Karchmer and Wigderson \cite[Cor.~4.1, p.~545]{KW} study undirected two-terminal connectivity with binary monotone Boolean gates. Johannsen \cite[Cor.~5, p.~6]{Johannsen} allows binary real gates that are nondecreasing in each argument. A gate with signed weights in the present model can decrease when an input increases.
 
-\paragraph{Restrictions at bounded depth}
+\paragraph{Restrictions at bounded depth.}
 Impagliazzo, Paturi and Saks \cite[Theorem~3 and Cor.~4, p.~703]{IPS} simplify layered threshold circuits by restriction and obtain a wire bound for exact parity. Chen, Santhanam and Srinivasan \cite[Theorem~1.1, p.~3]{CSS} bound uniform agreement with parity and generalized Andreev. Hatami, Hoza, Tal and Tell \cite[Theorem~1.2, p.~4]{HHTT} use random projections for a read-once AND--OR tree one level deeper than the threshold circuit. None of these statements takes directed reachability as its target.
 
-\paragraph{Selection and the output gate}
+\paragraph{Selection and the output gate.}
 In Koiran's selection argument \cite[Eq.~(1), p.~3, and Theorem~4, p.~4]{Koiran}, varying the data realizes every Boolean table on the address bits. Kane and Williams \cite[Theorems~1.1 and 1.3, p.~634, and Def.~6.1, p.~641]{Kane} study Andreev's lookup at depth two and a coded lookup at depth three. The latter result requires a majority output. Their interval estimate and partition restrictions \cite[Lemmas 2.1, 1.1 and 3.1, pp.~636--638]{Kane} control when a threshold becomes constant or depends on at most one input.
 
-\paragraph{Two settings and simultaneous shifts}
+\paragraph{Two settings and simultaneous shifts.}
 Paturi and Saks \cite[Sec.~4, proof of Lemma~1, pp.~262--263]{PS} combine two copies of a depth-two parity circuit with opposite output weights to cancel unchanged signals. For inner product modulo two, Williams \cite[App.~B, Prop.~B.1, Step~2, p.~17]{Williams} fixes the paired bit to one and subtracts the score at one from the score at zero. In the parity argument of Zhou and Li \cite[Lemma~C.1, p.~19]{ZL}, direct terms from other inputs cancel. Their restriction \cite[Algorithm~1, Eq.~(2) and Theorem~4.1, pp.~5--7]{ZL} shifts by gate and weight scale, then rounds the fixed signs independently given the shifts.
 
 At depth three each of the two allocations assigns one shift per participating gate with a squared-amplitude budget at each position. The first controls a random pivot at the reference. The second limits the number of pivot readers needing rank constraints. The paired words preserve the readers across the whole grid. This last event is what permits a charge per middle recipient at the reference while still decoding all represented data.
 
-\paragraph{Powers on different input lengths}
+\paragraph{Powers on different input lengths.}
 The depth-three theorem and the pruned alternative come from the earlier public report \cite{Earlier}. For parity on $t$ bits the gain in the wire exponent of Impagliazzo, Paturi and Saks \cite[Cor.~4]{IPS} is $1/(\nu_d-1)$, where $\nu_1=1$, $\nu_2=3$ and $\nu_{i+2}=2\nu_{i+1}+\nu_i$. Zhou and Li \cite[Theorem~5.1 and Table~2]{ZL} give gain $13/19$ at depth two and $1/(s_{d-2}+(19/13)b_{d-2})$ at greater depths in the notation of \eqref{eq:P2}. Their constants are uniform in depth. The graph bounds here have depth-dependent constants.
 
 The accompanying \texttt{PRIORART.md} compares powers at each problem's own bit length and separately derives a parity column using the slicing bound of Wang and Zhang \cite[Theorem~1.1]{WZ}. That combination is a calculation from two sources. A literal projection of parity into reachability can use only $t\le n-1$ bits, since any accepting simple path fixes at most $n-1$ literals and a parity certificate must fix all the bits. Thus even a linear-vertex embedding converts a parity power $1+g$ to $(1+g)/2$ in $N$.
 
-\paragraph{Overlap of methods}
+\paragraph{Overlap of methods.}
 The two activity estimates in \eqref{eq:F5} have the same powers of survival probability and read scale as the elimination estimates of Zhou and Li \cite[Theorem~4.1 and Lemma~C.2]{ZL}. Here we close positions to later allocations, select rows and columns, and isolate decoys behind matchings. The disjoint-path proof uses the blocker minimization method in King \cite[Lemma~8]{King}. The graph estimates in \eqref{eq:R2} through \eqref{eq:R5} supply the needed avoidance property and the bound on later terminal losses.
 
 \section{Verification status}
 The proofs are self-contained and assume no external circuit lower bound. The Markdown proofs use the same display numbers. Their crosswalks identify the sources, dependencies and editorial changes. Run the finite checks with \texttt{sh checks/run\_all.sh} from the repository root.
 
-\paragraph{Finite checks at depth three}
+\paragraph{Finite checks at depth three.}
 The accompanying Python examples test the graph with two leaves on each side, inner products of length two and selector width $17$. There are $65{,}536$ instances per orientation, of which $32{,}768$ reach the target. These counts use four pivots, two extreme settings of the decoy arcs, sixteen data arrays, two pivot values and $256$ pairs of switch words. Reversing all arcs and exchanging the terminals preserves reachability. For a hand check, a length-two inner product is one on six of sixteen words, giving multiplicities $100,60,60,36$ for the four cells. Every fixed data array and address accepts exactly one of the two pivot values.
 
 The examples also test ties, shared signals, exact rational couplings and failed variants of local implications. They do not test the large-$n$ estimates or certify the proof. In particular the small selector width is for the path check only.
 
-\paragraph{Three checks by hand}
+\paragraph{Three checks by hand.}
 The following examples isolate hypotheses used in the argument. All indices in these examples start at zero.
 \begin{enumerate}
 \item In \eqref{eq:4} take $S_0=0$ and $S_1=-1$. At $y=0$ the gate accepts a tie, hence the represented bit is zero. Reversing the subtraction would decode one.
@@ -1190,32 +1154,26 @@ The following examples isolate hypotheses used in the argument. All indices in t
 \item For \eqref{eq:6}, for $m\in\{4,16,64\}$ let $s$ be the sum of $m-1$ background bits. The gate $[s+y-z-1\ge0]$ changes exactly at $z=s$. An independent uniform integer $z$ in $\{0,\ldots,m-1\}$ hits this value with probability $1/m$. Choosing $z$ from the background by taking $z=s$ makes it happen with certainty. This is why the reference is chosen independently.
 \end{enumerate}
 
-\paragraph{Other depths}
+\paragraph{Other depths.}
 The additional checks include exact rate calculations, comparisons on the two input lengths and examples of missed recipients, unsafe paths and failed decoding. In one depth-five circuit on four vertices the two output scores at a represented one are $-1,0$. A recipient silent at the reference contributes $+1$ to the difference. Omitting it gives zero and the wrong bit. The circuit agrees with graph search on all $65{,}536$ adjacency matrices at that order. These finite examples do not establish an asymptotic bound.
 
-\Needspace{23\baselineskip}
-\paragraph{Review}
+\paragraph{Review.}
 One independent AI audit checked the depth-three proof display by display. A separate AI check compared the Lean statements with \eqref{eq:1} and \eqref{eq:2} and found that they match. One independent blind AI referee report covers the other depths, including the general argument used here at depth four. Those depths have paper review only. There is no machine-checked proof here for depths one, two or four and above. No human referee has checked the proofs. Novelty remains unknown.
 
-\paragraph{Formal verification at depth three}
+\paragraph{Formal verification at depth three.}
 Lean~4.37.1 with Mathlib verifies \eqref{eq:1} for all circuits in the stated model and \eqref{eq:2} for their pruned forms. Both bounds concern exact directed reachability on all $n^2$ ordered adjacency bits, including loops, at depth at most three. The formal model allows arbitrary real weights, shared gates and skipped levels. Gates accept ties, and each incoming wire occurrence counts. For $n\ge 2^{32789}$ the coefficient of $N^{5/3}/(\log N)^{4/3}$ can be $2^{-142}$ and both constants in \eqref{eq:2} can be $2^{-140}$. The main declarations depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proof uses finite probability spaces and a different counting argument. It does not verify every intermediate argument in this report. The Lean sources, build instructions and axiom reports are in the \texttt{lean/} folder of the repository.
 
-\section{AI use}
+\section*{Use of AI tools}
+
 \begingroup\catcode`\_=12\relax
 
 The proofs, finite checks and this report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. The depth-three material is carried over unchanged from version 0.1.2: a separate agent instance audited that proof display by display, another wrote the Lean formalization, and a further instance compared its statements with the report. For the other depths, a separate agent instance refereed the proof blind, without access to the drafting agents' notes, and another instance compared this release line by line with the reviewed proof and the referee report. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The author chose the problem, set the review and release requirements, and is responsible for the content.
 
 \endgroup
 
-\paragraph{Licenses} The report, proofs and other text use CC-BY-4.0. Code in \texttt{checks/} uses Apache-2.0.
+\paragraph{Licenses.} The report, proofs and other text use CC-BY-4.0. Code in \texttt{checks/} uses Apache-2.0.
 
-\Needspace{12\baselineskip}
-\begingroup
-\phantomsection
-\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{18}
-\small\setlength{\itemsep}{.6em}
-\raggedright
 \bibitem{Earlier}
 \emph{A wire lower bound for directed reachability in depth-three threshold circuits}.
 Preliminary technical report, version 0.1.2, Theorems 1 and 2. Earlier public version in this repository.
@@ -1319,5 +1277,4 @@ Hanchao Zhou and Jialei Li.
 Preprint, version 3, 14 December 2026.\newline
 \url{https://arxiv.org/pdf/2612.00239v3}
 \end{thebibliography}
-\endgroup
 \end{document}

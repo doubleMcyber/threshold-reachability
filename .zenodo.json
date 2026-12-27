@@ -1,7 +1,7 @@
 {
   "upload_type": "publication",
   "publication_type": "report",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "cc-by-4.0",
   "title": "Wire lower bounds for directed reachability in threshold circuits at every fixed depth",
   "creators": [
@@ -17,5 +17,5 @@
     "wire complexity",
     "circuit lower bounds"
   ],
-  "notes": "Preliminary technical report, version 0.3.0. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."
+  "notes": "Preliminary technical report, version 0.3.1, a layout revision of version 0.3.0; text, proofs and checks unchanged. 27 December 2026. The report, proofs and other text use CC-BY-4.0. Code in checks/ uses Apache-2.0."
 }
