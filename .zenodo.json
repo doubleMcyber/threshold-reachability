@@ -1,7 +1,7 @@
 {
   "upload_type": "publication",
   "publication_type": "report",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "cc-by-4.0",
   "title": "A wire lower bound for directed reachability in depth-three threshold circuits",
   "creators": [

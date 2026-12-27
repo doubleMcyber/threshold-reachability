@@ -1,0 +1,11 @@
+Axiom reports printed by Lean 4.37.1 (Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) when compiling BoolLift.lean and Concrete.lean on 27 December 2026.
+
+'BoolLift.fixed_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.depth_three_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.layer_bound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.layer_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.depth_three_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoolLift.depth_three_n' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -453,15 +453,15 @@ The following examples isolate hypotheses used in the argument. All indices in t
 \end{enumerate}
 
 \paragraph{Review}
-One independent AI audit checked the depth-three proof display by display. No human referee has checked the proofs.
+One independent AI audit checked the depth-three proof display by display. A separate AI check compared the Lean statements with \eqref{eq:1} and \eqref{eq:2} and found that they match. No human referee has checked the proofs.
 
 \paragraph{Formal verification}
-This release contains no machine-checked proof.
+Lean~4.37.1 with Mathlib verifies \eqref{eq:1} for all circuits in the stated model and \eqref{eq:2} for their pruned forms. Both bounds concern exact directed reachability on all $n^2$ ordered adjacency bits, including loops, at depth at most three. The formal model allows arbitrary real weights, shared gates and skipped levels. Gates accept ties, and each incoming wire occurrence counts. For $n\ge 2^{32789}$ the coefficient of $N^{5/3}/(\log N)^{4/3}$ can be $2^{-142}$ and both constants in \eqref{eq:2} can be $2^{-140}$. The main declarations depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proof uses finite probability spaces and a different counting argument. It does not verify every intermediate argument in this report. The Lean sources, build instructions and axiom reports are in the \texttt{lean/} folder of the repository.
 
 \section{AI use}
 \begingroup\catcode`\_=12\relax
 
-The proofs, finite checks and this report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. A separate agent instance audited the depth-three proof display by display without access to the drafting agents' notes. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The author chose the problem, set the review and release requirements, and is responsible for the content.
+The proofs, finite checks and this report were drafted by AI research agents (OpenAI GPT-6.3 Astra) working under the author's direction. A separate agent instance audited the depth-three proof display by display without access to the drafting agents' notes. Another agent instance wrote the Lean formalization, and a further instance compared its statements with this report. Claude Opus (Anthropic) coordinated the agents, assembled the release files and reran the reproduction checks. The author chose the problem, set the review and release requirements, and is responsible for the content.
 
 \endgroup
 
